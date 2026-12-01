@@ -1,4 +1,4 @@
-package test.java.com.keepyourmoney.repository;
+package com.keepyourmoney.repository;
 
 public class JsonTransactionRepositoryTest {
     

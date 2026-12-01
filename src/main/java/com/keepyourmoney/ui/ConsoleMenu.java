@@ -1,4 +1,6 @@
-package main.java.com.keepyourmoney.ui;
+package com.keepyourmoney.ui;
+
+// boucle du menu : ajouter, lister, supprimer, stats, quitter
 
 public class ConsoleMenu {
     

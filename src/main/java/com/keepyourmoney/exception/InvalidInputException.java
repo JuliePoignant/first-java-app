@@ -1,4 +1,6 @@
-package main.java.com.keepyourmoney.exception;
+package com.keepyourmoney.exception;
+
+// exception personnalisée pour les saisies invalides
 
 public class InvalidInputException {
     

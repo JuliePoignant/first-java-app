@@ -1,4 +1,6 @@
-package main.java.com.keepyourmoney.service;
+package com.keepyourmoney.service;
+
+// ajouter, supprimer, modifier, lister par mois et par cat
 
 public class TransactionService {
     

@@ -1,4 +1,4 @@
-package test.java.com.keepyourmoney.service;
+package com.keepyourmoney.service;
 
 public class TransactionServiceTest {
     
