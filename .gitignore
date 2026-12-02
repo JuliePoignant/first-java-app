@@ -23,4 +23,6 @@
 hs_err_pid*
 replay_pid*
 
-data/
+data/*
+src/main/resources/
+target/classes/categories.json
