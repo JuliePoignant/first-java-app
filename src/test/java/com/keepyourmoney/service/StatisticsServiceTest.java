@@ -31,7 +31,7 @@ class StatisticsServiceTest {
         transactions = new TransactionService(new InMemoryTransactionRepository(), categories);
         statistics = new StatisticsService(transactions, budgets, categories);
 
-        // Revenu 2500, charges 800 -> épargne 510, Bourso 1190
+        // Revenu 2500, charges 800 -> épargne 340, Bourso 1360
         budget = budgets.createBudget(DECEMBER, new BigDecimal("2500.00"),
                 List.of(FixedCharge.of("Charges", new BigDecimal("800.00"), false)), Map.of());
     }
@@ -56,9 +56,9 @@ class StatisticsServiceTest {
         CategoryStatus courses = status("Courses");
 
         assertEquals(40, courses.percentage());
-        assertEquals(new BigDecimal("476.00"), courses.budget());
+        assertEquals(new BigDecimal("544.00"), courses.budget());
         assertEquals(new BigDecimal("157.00"), courses.spent());     // le mois précédent est ignoré
-        assertEquals(new BigDecimal("319.00"), courses.remaining());
+        assertEquals(new BigDecimal("387.00"), courses.remaining());
     }
 
     @Test
@@ -73,7 +73,7 @@ class StatisticsServiceTest {
     void overspendingGivesANegativeRemaining() {
         transactions.add(LocalDate.of(2026, 12, 3), new BigDecimal("100.00"), "Sorties", "Cinéma");
 
-        assertEquals(new BigDecimal("-40.50"), status("Sorties").remaining()); // budget 59.50
+        assertEquals(new BigDecimal("-32.00"), status("Sorties").remaining()); // budget 68.00
     }
 
     @Test
@@ -84,8 +84,8 @@ class StatisticsServiceTest {
 
         assertEquals(new BigDecimal("2500.00"), stats.income());
         assertEquals(new BigDecimal("197.00"), stats.totalSpent());
-        assertEquals(new BigDecimal("510.00"), stats.totalSavings());
-        assertEquals(new BigDecimal("993.00"), stats.balance());   // 1190 - 197
+        assertEquals(new BigDecimal("340.00"), stats.totalSavings());
+        assertEquals(new BigDecimal("1163.00"), stats.balance());   // 1360 - 197
     }
 
     @Test
@@ -93,6 +93,6 @@ class StatisticsServiceTest {
         MonthlyStats stats = statistics.monthlyStats(budget);
 
         assertEquals(new BigDecimal("0.00"), stats.totalSpent());
-        assertEquals(new BigDecimal("1190.00"), stats.balance());
+        assertEquals(new BigDecimal("1360.00"), stats.balance());
     }
 }

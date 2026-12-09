@@ -72,7 +72,7 @@ class JsonRepositoriesTest {
         MonthlyBudget loaded = new JsonMonthlyBudgetRepository(file)
                 .findByMonth(YearMonth.of(2026, 12)).orElseThrow();
         assertEquals(budget, loaded);
-        assertEquals(new BigDecimal("1780.00"), loaded.remaining()); // 2500 - 720
+        assertEquals(new BigDecimal("1780.00"), loaded.remaining());
     }
 
     @Test
@@ -84,8 +84,8 @@ class JsonRepositoriesTest {
         MonthlyBudget loaded = new JsonMonthlyBudgetRepository(file)
                 .findByMonth(YearMonth.of(2026, 12)).orElseThrow();
 
-        assertEquals(Integer.valueOf(30), loaded.savingsPercent());
-        assertEquals(new BigDecimal("570.00"), loaded.savings());
+        assertEquals(Integer.valueOf(20), loaded.savingsPercent());
+        assertEquals(new BigDecimal("380.00"), loaded.savings());
     }
 
     @Test

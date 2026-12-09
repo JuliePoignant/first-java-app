@@ -7,6 +7,10 @@ $ErrorActionPreference = "Stop"
 if ($Version -notmatch '^\d+(\.\d+){1,3}$') {
     throw "La version doit contenir 2 à 4 nombres séparés par des points, par exemple 1.0.0."
 }
+$installerPath = Join-Path .\build\dist "KeepYourMoney-$Version.exe"
+if (Test-Path -LiteralPath $installerPath) {
+    throw "L'installateur existe déjà : $installerPath. Choisissez une nouvelle version avec -Version, par exemple -Version 1.0.1."
+}
 if (-not (Get-Command mvn -ErrorAction SilentlyContinue)) {
     throw "Maven est introuvable. Installez Maven et ajoutez mvn au PATH."
 }
@@ -25,8 +29,8 @@ if (-not (Get-Command candle.exe -ErrorAction SilentlyContinue) -or
     throw "WiX Toolset 3 est requis pour créer l'installateur EXE. Consultez le README."
 }
 
-if (Test-Path .\build) {
-    Remove-Item -Recurse -Force .\build
+if (Test-Path .\build\input) {
+    Remove-Item -Recurse -Force .\build\input
 }
 New-Item -ItemType Directory -Force .\build\input, .\build\dist | Out-Null
 Copy-Item .\target\keepyourmoney.jar .\build\input\
@@ -38,6 +42,7 @@ jpackage `
   --input .\build\input `
   --main-jar keepyourmoney.jar `
   --main-class com.keepyourmoney.gui.Launcher `
+  --icon .\packaging\windows\favicon.ico `
   --dest .\build\dist `
   --java-options "--enable-native-access=ALL-UNNAMED" `
   --java-options "-Dfile.encoding=UTF-8" `

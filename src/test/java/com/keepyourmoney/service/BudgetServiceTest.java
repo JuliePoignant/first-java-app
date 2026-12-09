@@ -44,8 +44,9 @@ class BudgetServiceTest {
 
         assertEquals(new BigDecimal("800.00"), budget.totalCharges());
         assertEquals(new BigDecimal("1700.00"), budget.remaining());
-        assertEquals(new BigDecimal("510.00"), budget.savings());
-        assertEquals(new BigDecimal("1190.00"), budget.currentAccountBudget());
+        assertEquals(Integer.valueOf(20), budget.savingsPercent());
+        assertEquals(new BigDecimal("340.00"), budget.savings());
+        assertEquals(new BigDecimal("1360.00"), budget.currentAccountBudget());
     }
 
     @Test
@@ -63,9 +64,9 @@ class BudgetServiceTest {
     void computesBudgetPerCategory() {
         Map<String, BigDecimal> budgets = service.categoryBudgets(exampleBudget());
 
-        assertEquals(new BigDecimal("476.00"), budgets.get("Courses"));
-        assertEquals(new BigDecimal("238.00"), budgets.get("Voitures"));
-        assertEquals(new BigDecimal("59.50"), budgets.get("Santé"));
+        assertEquals(new BigDecimal("544.00"), budgets.get("Courses"));
+        assertEquals(new BigDecimal("272.00"), budgets.get("Voitures"));
+        assertEquals(new BigDecimal("68.00"), budgets.get("Santé"));
     }
 
     @Test

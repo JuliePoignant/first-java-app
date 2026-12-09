@@ -17,7 +17,7 @@ public record Settings(int savingsPercent, String fixedAccount,
     }
 
     public static Settings defaults() {
-        return new Settings(30, "CIC", "Bourso");
+        return new Settings(20, "CIC", "Bourso");
     }
 
     /** Fichier absent : valeurs par défaut. Fichier invalide : exception explicite. */

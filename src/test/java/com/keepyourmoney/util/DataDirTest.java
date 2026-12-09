@@ -25,7 +25,7 @@ class DataDirTest {
         Path categoriesFile = directory.resolve("categories.json");
         assertTrue(Files.exists(settingsFile));
         assertTrue(Files.exists(categoriesFile));
-        assertEquals(30, Settings.load(settingsFile).savingsPercent());
+        assertEquals(20, Settings.load(settingsFile).savingsPercent());
         assertEquals(6, CategoryService.load(directory).findAll().size());
 
         Files.writeString(settingsFile, "savings.percent=45\naccount.fixed=Banque\naccount.current=Courant\n");

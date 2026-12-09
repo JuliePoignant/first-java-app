@@ -9,7 +9,7 @@ import com.keepyourmoney.util.Money;
 
 public record MonthlyBudget(YearMonth month, BigDecimal income, List<ChargeLine> charges,
                             Integer savingsPercent) {
-    public static final int SAVINGS_PERCENT = 30;
+    public static final int SAVINGS_PERCENT = 20;
 
     // Copie figée d'une charge pour le mois en cours
     public record ChargeLine(String name, BigDecimal amount) {

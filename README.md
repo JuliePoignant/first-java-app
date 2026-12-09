@@ -37,4 +37,6 @@ Sur Windows, installez un JDK 25, Maven et WiX Toolset 3 (avec `candle.exe` et `
 .\build.ps1
 ```
 
-Le script exécute les tests et crée `build\dist\KeepYourMoney-1.0.0.exe` (ou le numéro de version passé à `.\build.ps1 -Version 1.2.3`). Pour publier une version téléchargeable, créez un tag Git tel que `v1.2.3` et poussez-le sur GitHub ; l'action GitHub Actions construit l'installateur correspondant et le joint à la Release.
+Le script exécute les tests et crée `build\dist\KeepYourMoney-1.0.0.exe` (ou le numéro de version passé à `.\build.ps1 -Version 1.2.3`). Si ce fichier existe déjà, utilisez une nouvelle version pour préserver l'ancien installateur. Pour publier une version téléchargeable, créez un tag Git tel que `v1.2.3` et poussez-le sur GitHub ; l'action GitHub Actions construit l'installateur correspondant et le joint à la Release.
+
+L'installateur et l'application utilisent l'icône Windows `packaging\windows\favicon.ico`. Remplacez ce fichier par votre icône au format `.ico`, puis reconstruisez l'installateur.
