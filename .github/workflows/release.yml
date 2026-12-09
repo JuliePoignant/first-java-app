@@ -1,0 +1,60 @@
+name: Windows installer
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Install WiX Toolset 3
+        shell: pwsh
+        run: |
+          if (-not (Get-Command candle.exe -ErrorAction SilentlyContinue)) {
+            choco install wixtoolset --yes --no-progress
+          }
+          $wix = Get-ChildItem "C:\Program Files (x86)\WiX Toolset v3*" -Directory |
+            Sort-Object Name -Descending |
+            Select-Object -First 1
+          if (-not $wix) {
+            throw "WiX Toolset 3 was not found."
+          }
+          Add-Content -Path $env:GITHUB_PATH -Value (Join-Path $wix.FullName "bin")
+
+      - name: Build and test Windows installer
+        id: build
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF -like "refs/tags/v*") {
+            $version = $env:GITHUB_REF_NAME.Substring(1)
+          } else {
+            $version = "1.0.0"
+          }
+          .\build.ps1 -Version $version
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KeepYourMoney-Windows
+          path: build/dist/KeepYourMoney-${{ steps.build.outputs.version }}.exe
+
+      - name: Attach installer to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/dist/KeepYourMoney-${{ steps.build.outputs.version }}.exe

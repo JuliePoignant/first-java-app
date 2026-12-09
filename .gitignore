@@ -22,3 +22,15 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+data/*
+!/data/settings.properties.example
+!/data/categories.json.example
+src/main/resources/*
+!/src/main/resources/categories.json
+!/src/main/resources/settings.properties
+!/src/main/resources/style.css
+!/src/main/resources/icons/
+target/classes/categories.json
+/build
+/target/
