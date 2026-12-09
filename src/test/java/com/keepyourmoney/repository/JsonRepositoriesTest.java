@@ -76,6 +76,19 @@ class JsonRepositoriesTest {
     }
 
     @Test
+    void legacyMonthlyBudgetsUseTheDefaultSavingsPercentage() throws Exception {
+        Path file = dir.resolve("legacy-budgets.json");
+        Files.writeString(file,
+                "[{\"month\":\"2026-12\",\"income\":2500,\"charges\":[{\"name\":\"Loyer\",\"amount\":600}]}]");
+
+        MonthlyBudget loaded = new JsonMonthlyBudgetRepository(file)
+                .findByMonth(YearMonth.of(2026, 12)).orElseThrow();
+
+        assertEquals(Integer.valueOf(30), loaded.savingsPercent());
+        assertEquals(new BigDecimal("570.00"), loaded.savings());
+    }
+
+    @Test
     void missingOrEmptyFileMeansNoData() throws Exception {
         assertTrue(new JsonTransactionRepository(dir.resolve("absent.json")).findAll().isEmpty());
 

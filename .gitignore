@@ -24,5 +24,13 @@ hs_err_pid*
 replay_pid*
 
 data/*
-src/main/resources/
+!/data/settings.properties.example
+!/data/categories.json.example
+src/main/resources/*
+!/src/main/resources/categories.json
+!/src/main/resources/settings.properties
+!/src/main/resources/style.css
+!/src/main/resources/icons/
 target/classes/categories.json
+/build
+/target/

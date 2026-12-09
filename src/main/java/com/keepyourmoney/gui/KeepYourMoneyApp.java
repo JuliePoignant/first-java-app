@@ -1,6 +1,8 @@
 package com.keepyourmoney.gui;
 
 import com.keepyourmoney.AppContext;
+import com.keepyourmoney.util.DataDir;
+
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.beans.property.ObjectProperty;
@@ -17,8 +19,6 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-
-import java.nio.file.Path;
 import java.time.YearMonth;
 
 public class KeepYourMoneyApp extends Application {
@@ -31,7 +31,7 @@ public class KeepYourMoneyApp extends Application {
     public void start(Stage stage) {
         AppContext ctx;
         try {
-            ctx = AppContext.create(Path.of("data"));
+            ctx = AppContext.create(DataDir.resolve());
         } catch (RuntimeException e) {
             Ui.showError("Impossible de charger les données :\n" + e.getMessage());
             Platform.exit();

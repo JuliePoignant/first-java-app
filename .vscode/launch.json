@@ -3,7 +3,7 @@
   "name": "KeepYourMoney (fenêtre)",
   "request": "launch",
   "mainClass": "com.keepyourmoney.gui.Launcher",
-"vmArgs": "--enable-native-access=ALL-UNNAMED",
+"vmArgs": "--enable-native-access=ALL-UNNAMED -Dkeepyourmoney.data=data",
 "configurations": [
     {
         "type": "java",

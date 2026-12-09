@@ -2,6 +2,8 @@ package com.keepyourmoney.service;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 
@@ -51,5 +53,17 @@ public class CategoryService {
         if (distinct != list.size()) {
             throw new IllegalStateException("Deux catégories portent le même nom");
         }
+    }
+
+    public static CategoryService load(Path dataDir) {
+        Path custom = dataDir.resolve("categories.json");
+        if (Files.exists(custom)) {
+            try (InputStream in = Files.newInputStream(custom)) {
+                return new CategoryService(in);
+            } catch (IOException e) {
+                throw new IllegalStateException("Impossible de lire " + custom, e);
+            }
+        }
+        return fromClasspath();
     }
 }

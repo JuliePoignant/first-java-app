@@ -17,7 +17,7 @@ class CategoryServiceTest {
     void loadsDefaultCategoriesFromClasspath() {
         CategoryService service = CategoryService.fromClasspath();
         assertEquals(6, service.findAll().size());
-        assertEquals(30, service.findByName("courses").orElseThrow().percentage());
+        assertEquals(40, service.findByName("courses").orElseThrow().percentage());
     }
 
     @Test

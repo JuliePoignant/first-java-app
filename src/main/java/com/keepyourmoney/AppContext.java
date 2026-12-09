@@ -10,6 +10,7 @@ import com.keepyourmoney.service.CategoryService;
 import com.keepyourmoney.service.FixedChargeService;
 import com.keepyourmoney.service.StatisticsService;
 import com.keepyourmoney.service.TransactionService;
+import com.keepyourmoney.util.DataDir;
 
 import java.nio.file.Path;
 
@@ -24,9 +25,10 @@ public record AppContext(
         MonthlyBudgetRepository budgetRepository
 ) {
     public static AppContext create(Path dataDir) {
+        DataDir.initialize(dataDir);
         Settings settings = Settings.load(dataDir.resolve("settings.properties"));
-        CategoryService categories = CategoryService.fromClasspath();
-        BudgetService budgets = new BudgetService(categories);
+        CategoryService categories = CategoryService.load(dataDir);
+        BudgetService budgets = new BudgetService(categories, settings.savingsPercent());
         TransactionService transactions = new TransactionService(
                 new JsonTransactionRepository(dataDir.resolve("transactions.json")), categories);
         FixedChargeService fixedCharges = new FixedChargeService(

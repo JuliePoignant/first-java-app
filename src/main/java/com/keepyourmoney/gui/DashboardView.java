@@ -68,7 +68,7 @@ final class DashboardView extends BaseView {
                 Ui.card("À laisser sur le compte " + settings.fixedAccount(), Ui.money(budget.totalCharges()),
                         "charges fixes", false),
                 Ui.card("À envoyer en épargne", Ui.money(budget.savings()),
-                        MonthlyBudget.SAVINGS_PERCENT + " % du restant", false),
+                        budget.savingsPercent() + " % du restant", false),
                 Ui.card("À envoyer sur le compte " + settings.currentAccount(), Ui.money(budget.currentAccountBudget()),
                         "dépenses courantes", false));
 

@@ -1,25 +1,40 @@
-# Etapes de développement de l'app
+# KeepYourMoney
 
-## Etape 1
+Application de bureau Windows pour suivre ses dépenses, ses budgets et ses charges fixes.
 
-model/ + CategoryService avec categories.json
+## Installer depuis GitHub
 
-## Etape 2
+1. Ouvrez la page [Releases](https://github.com/JuliePoignant/first-java-app/releases).
+2. Téléchargez `KeepYourMoney-<version>.exe` dans la dernière version publiée, puis lancez-le.
+3. Suivez l'installation. Un raccourci est ajouté au menu Démarrer et l'application est installée pour l'utilisateur courant.
 
-BudgetService + test
+Au premier lancement, l'application crée ses fichiers de configuration et ses données dans `%APPDATA%\KeepYourMoney`. Le JDK n'est pas nécessaire pour utiliser l'installateur.
 
-## Etape 3 
+## Personnaliser l'application
 
-TransactionService + StatisticsService
+Fermez l'application, puis ouvrez le dossier de configuration en collant `%APPDATA%\KeepYourMoney` dans la barre d'adresse de l'Explorateur Windows. Les deux fichiers modifiables sont créés au premier lancement :
 
-## Etape 4
+- `settings.properties` : modifiez `savings.percent` (nombre entier de 0 à 100, appliqué aux nouveaux budgets), `account.fixed` et `account.current`.
+- `categories.json` : modifiez les noms et répartitions des catégories. Chaque pourcentage doit être compris entre 0 et 100, les noms doivent être uniques et leur somme doit être égale à 100.
 
-Menu console (ui)
+Enregistrez les fichiers puis relancez l'application. Les réglages et catégories déjà présents ne sont jamais remplacés au lancement. Des exemples sont disponibles dans [`data/`](data/).
 
-## Etape 5
+## Récupérer le code et lancer depuis les sources
 
-JsonTransactionRepository pour garder les données enregistrées entre 2 lancements
+```powershell
+git clone https://github.com/JuliePoignant/first-java-app.git
+cd first-java-app
+mvn javafx:run
+```
 
-## Tests
+Cette méthode nécessite un JDK 25 et Maven. La configuration et les données de l'application seront également créées dans `%APPDATA%\KeepYourMoney`.
 
-Les tests seront écrits au fur et à mesure du développement de chaque élément
+## Construire l'installateur Windows
+
+Sur Windows, installez un JDK 25, Maven et WiX Toolset 3 (avec `candle.exe` et `light.exe` disponibles dans le `PATH`), puis lancez à la racine du dépôt :
+
+```powershell
+.\build.ps1
+```
+
+Le script exécute les tests et crée `build\dist\KeepYourMoney-1.0.0.exe` (ou le numéro de version passé à `.\build.ps1 -Version 1.2.3`). Pour publier une version téléchargeable, créez un tag Git tel que `v1.2.3` et poussez-le sur GitHub ; l'action GitHub Actions construit l'installateur correspondant et le joint à la Release.
