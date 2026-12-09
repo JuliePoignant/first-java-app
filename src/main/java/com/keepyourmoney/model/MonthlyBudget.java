@@ -8,7 +8,7 @@ import java.util.Objects;
 import com.keepyourmoney.util.Money;
 
 public record MonthlyBudget(YearMonth month, BigDecimal income, List<ChargeLine> charges) {
-    public static final int SAVINGS_PERCENT = 30;
+    public static final int SAVINGS_PERCENT = 20;
 
     // Copie figée d'une charge pour le mois en cours
     public record ChargeLine(String name, BigDecimal amount) {
@@ -29,7 +29,7 @@ public record MonthlyBudget(YearMonth month, BigDecimal income, List<ChargeLine>
         charges = List.copyOf(charges);
     }
 
-    // Total des charges fixes : Ce qui reste sur le compte CIC
+    // Total des charges fixes : Ce qui reste sur le compte des charges fixes
     public BigDecimal totalCharges() {
         return charges.stream().map(ChargeLine::amount).reduce(BigDecimal.ZERO, BigDecimal::add);
     }

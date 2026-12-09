@@ -1,0 +1,23 @@
+{
+  "type": "java",
+  "name": "KeepYourMoney (fenêtre)",
+  "request": "launch",
+  "mainClass": "com.keepyourmoney.gui.Launcher",
+"vmArgs": "--enable-native-access=ALL-UNNAMED",
+"configurations": [
+    {
+        "type": "java",
+        "name": "Main",
+        "request": "launch",
+        "mainClass": "com.keepyourmoney.Main",
+        "projectName": "keepyourmoney"
+    },
+    {
+        "type": "java",
+        "name": "Launcher",
+        "request": "launch",
+        "mainClass": "com.keepyourmoney.gui.Launcher",
+        "projectName": "keepyourmoney"
+    }
+]
+}
