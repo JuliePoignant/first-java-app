@@ -7,7 +7,8 @@ import java.util.Objects;
 
 import com.keepyourmoney.util.Money;
 
-public record MonthlyBudget(YearMonth month, BigDecimal income, List<ChargeLine> charges) {
+public record MonthlyBudget(YearMonth month, BigDecimal income, List<ChargeLine> charges,
+                            Integer savingsPercent) {
     public static final int SAVINGS_PERCENT = 30;
 
     // Copie figée d'une charge pour le mois en cours
@@ -22,14 +23,22 @@ public record MonthlyBudget(YearMonth month, BigDecimal income, List<ChargeLine>
     public MonthlyBudget {
         Objects.requireNonNull(month);
         Objects.requireNonNull(income);
+        savingsPercent = savingsPercent == null ? SAVINGS_PERCENT : savingsPercent;
         if (income.signum() < 0) {
             throw new IllegalArgumentException("Le revenu ne peut pas être négatif");
+        }
+        if (savingsPercent < 0 || savingsPercent > 100) {
+            throw new IllegalArgumentException("Le pourcentage d'épargne doit être compris entre 0 et 100");
         }
         income = Money.round(income);
         charges = List.copyOf(charges);
     }
 
-    // Total des charges fixes : Ce qui reste sur le compte CIC
+    public MonthlyBudget(YearMonth month, BigDecimal income, List<ChargeLine> charges) {
+        this(month, income, charges, SAVINGS_PERCENT);
+    }
+
+    // Total des charges fixes : Ce qui reste sur le compte des charges fixes
     public BigDecimal totalCharges() {
         return charges.stream().map(ChargeLine::amount).reduce(BigDecimal.ZERO, BigDecimal::add);
     }
@@ -39,7 +48,7 @@ public record MonthlyBudget(YearMonth month, BigDecimal income, List<ChargeLine>
     }
 
     public BigDecimal savings() {
-        return Money.percentOf(remaining(), SAVINGS_PERCENT);
+        return Money.percentOf(remaining(), savingsPercent);
     }
 
     // Montant à envoyer vers le compte de dépenses courantes

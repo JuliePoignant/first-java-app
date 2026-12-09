@@ -18,9 +18,18 @@ import com.keepyourmoney.util.Money;
 
 public class BudgetService {
     private final CategoryService categoryService;
+    private final int savingsPercent;
 
     public BudgetService(CategoryService categoryService) {
+        this(categoryService, MonthlyBudget.SAVINGS_PERCENT);
+    }
+
+    public BudgetService(CategoryService categoryService, int savingsPercent) {
+        if (savingsPercent < 0 || savingsPercent > 100) {
+            throw new IllegalArgumentException("Le pourcentage d'épargne doit être compris entre 0 et 100");
+        }
         this.categoryService = categoryService;
+        this.savingsPercent = savingsPercent;
     }
 
     /**
@@ -31,7 +40,7 @@ public class BudgetService {
     public MonthlyBudget createBudget(YearMonth month, BigDecimal income, List<FixedCharge> charges, Map<UUID, BigDecimal> variableAmounts) {
         List<ChargeLine> lines = charges.stream().map(c -> new ChargeLine(c.name(), amountFor(c, variableAmounts))).toList();
 
-        MonthlyBudget budget = new MonthlyBudget(month, income, lines);
+        MonthlyBudget budget = new MonthlyBudget(month, income, lines, savingsPercent);
 
         if (budget.remaining().signum() < 0) {
             throw new IllegalArgumentException("Les charges fixes (" + budget.totalCharges() + ") dépassent le revenu (" + budget.income() + ")");

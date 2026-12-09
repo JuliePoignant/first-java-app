@@ -1,8 +1,8 @@
 [
   { "name": "Maison",   "percentage": 10 },
-  { "name": "Courses",  "percentage": 30 },
+  { "name": "Courses",  "percentage": 40 },
   { "name": "Santé",    "percentage": 5 },
-  { "name": "Plaisir",  "percentage": 30 },
+  { "name": "Plaisir",  "percentage": 20 },
   { "name": "Sorties",  "percentage": 5 },
   { "name": "Voitures", "percentage": 20 }
 ]

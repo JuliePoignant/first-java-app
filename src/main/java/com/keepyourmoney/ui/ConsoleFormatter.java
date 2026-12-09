@@ -1,5 +1,6 @@
 package com.keepyourmoney.ui;
 
+import com.keepyourmoney.config.Settings;
 import com.keepyourmoney.model.CategoryStatus;
 import com.keepyourmoney.model.FixedCharge;
 import com.keepyourmoney.model.MonthlyBudget;
@@ -44,16 +45,16 @@ public final class ConsoleFormatter {
         return month.format(MONTH_FORMAT);
     }
 
-    /** Les trois virements du mois : CIC, épargne, Bourso. */
+    /** Les trois virements du mois : compte des charges fixes, épargne, compte des charges courantes. */
     public static String transfers(MonthlyBudget budget) {
         List<String> lines = new ArrayList<>();
         lines.add(String.format("%-28s : %s", "Revenu du mois", money(budget.income())));
-        lines.add(String.format("%-28s : %s", "À laisser sur le CIC", money(budget.totalCharges())));
+        lines.add(String.format("%-28s : %s", "À laisser sur le compte des charges fixes", money(budget.totalCharges())));
         for (MonthlyBudget.ChargeLine charge : budget.charges()) {
             lines.add(String.format("   - %-24s %s", charge.name(), money(charge.amount())));
         }
-        lines.add(String.format("%-28s : %s", "À envoyer en épargne (30 %)", money(budget.savings())));
-        lines.add(String.format("%-28s : %s", "À envoyer sur Bourso", money(budget.currentAccountBudget())));
+        lines.add(String.format("%-28s : %s", "À envoyer en épargne (20 %)", money(budget.savings())));
+        lines.add(String.format("%-28s : %s", "À envoyer sur le compte des charges courantes", money(budget.currentAccountBudget())));
         return String.join(System.lineSeparator(), lines);
     }
 

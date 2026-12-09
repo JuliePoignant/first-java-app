@@ -49,10 +49,21 @@ class BudgetServiceTest {
     }
 
     @Test
+    void appliesConfiguredSavingsPercentageToNewBudgets() {
+        BudgetService configured = new BudgetService(CategoryService.fromClasspath(), 45);
+        MonthlyBudget budget = configured.createBudget(MONTH, new BigDecimal("2500.00"), charges,
+                Map.of(rent.id(), new BigDecimal("600.00")));
+
+        assertEquals(Integer.valueOf(45), budget.savingsPercent());
+        assertEquals(new BigDecimal("765.00"), budget.savings());
+        assertEquals(new BigDecimal("935.00"), budget.currentAccountBudget());
+    }
+
+    @Test
     void computesBudgetPerCategory() {
         Map<String, BigDecimal> budgets = service.categoryBudgets(exampleBudget());
 
-        assertEquals(new BigDecimal("357.00"), budgets.get("Courses"));
+        assertEquals(new BigDecimal("476.00"), budgets.get("Courses"));
         assertEquals(new BigDecimal("238.00"), budgets.get("Voitures"));
         assertEquals(new BigDecimal("59.50"), budgets.get("Santé"));
     }
