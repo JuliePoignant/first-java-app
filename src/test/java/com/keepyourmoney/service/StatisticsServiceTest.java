@@ -55,10 +55,10 @@ class StatisticsServiceTest {
 
         CategoryStatus courses = status("Courses");
 
-        assertEquals(30, courses.percentage());
-        assertEquals(new BigDecimal("357.00"), courses.budget());
+        assertEquals(40, courses.percentage());
+        assertEquals(new BigDecimal("476.00"), courses.budget());
         assertEquals(new BigDecimal("157.00"), courses.spent());     // le mois précédent est ignoré
-        assertEquals(new BigDecimal("200.00"), courses.remaining());
+        assertEquals(new BigDecimal("319.00"), courses.remaining());
     }
 
     @Test
